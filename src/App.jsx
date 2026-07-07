@@ -1,8 +1,12 @@
+import AppShell from "./app/AppShell";
+
 function App() {
   return (
-    <div className="flex min-h-screen items-center justify-center bg-black text-white">
-      <h1 className="text-5xl font-bold">AK Browser 🚀</h1>
-    </div>
+    <AppShell>
+      <h1 className="text-5xl font-bold text-center pt-20">
+        AK Browser
+      </h1>
+    </AppShell>
   );
 }
 
