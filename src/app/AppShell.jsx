@@ -1,4 +1,4 @@
-import Background from "../components/layout/Background";
+import Background from "../components/layout/AppBackground.jsx";
 
 function AppShell({ children }) {
   return (

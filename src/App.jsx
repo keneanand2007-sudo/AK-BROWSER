@@ -1,11 +1,10 @@
 import AppShell from "./app/AppShell";
+import HomePage from "./modules/homepage/HomePage";
 
 function App() {
   return (
     <AppShell>
-      <h1 className="text-5xl font-bold text-center pt-20">
-        AK Browser
-      </h1>
+      <HomePage />
     </AppShell>
   );
 }
