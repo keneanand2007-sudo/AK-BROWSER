@@ -1,39 +1,24 @@
+// src/modules/homepage/scenes/WorkspaceScene.jsx
 import { useState } from "react";
-
 import Container from "../../../components/layout/Container";
 import Section from "../../../components/layout/Section";
-
 import WorkspaceHeader from "../../workspace/components/WorkspaceHeader";
 import ShortcutGrid from "../../workspace/components/ShortcutGrid";
-import MoreAppsButton from "../../workspace/components/MoreAppsButton";
 import MoreAppsPanel from "../../workspace/components/MoreAppsPanel";
 
-// Displays the complete Workspace section.
 function WorkspaceScene() {
-  const [isPanelOpen, setIsPanelOpen] = useState(false);
-
-  const handleMoreApps = () => {
-    setIsPanelOpen(true);
-  };
-
-  const handleClosePanel = () => {
-    setIsPanelOpen(false);
-  };
+  const [isMoreAppsOpen, setIsMoreAppsOpen] = useState(false);
 
   return (
-    <Section>
+    <Section className="py-12">
       <Container>
-        <WorkspaceHeader />
-
+        <WorkspaceHeader onOpenMoreApps={() => setIsMoreAppsOpen(true)} />
         <ShortcutGrid />
-
-        <MoreAppsButton onClick={handleMoreApps} />
-
-        <MoreAppsPanel
-          isOpen={isPanelOpen}
-          onClose={handleClosePanel}
-        />
       </Container>
+
+      {isMoreAppsOpen && (
+        <MoreAppsPanel onClose={() => setIsMoreAppsOpen(false)} />
+      )}
     </Section>
   );
 }

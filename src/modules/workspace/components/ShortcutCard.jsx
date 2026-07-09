@@ -1,36 +1,39 @@
-// Displays a single workspace shortcut.
-
-function ShortcutCard({ name, url, icon }) {
-  const handleClick = () => {
-    window.open(url, "_blank", "noopener,noreferrer");
-  };
+// src/modules/workspace/components/ShortcutCard.jsx
+function ShortcutCard({ shortcut, index = 0, onRemove }) {
+  const { name, url, icon } = shortcut;
 
   return (
-    <button
-      onClick={handleClick}
-      className="
-        group
-        flex flex-col items-center justify-center
-        gap-3
-        rounded-2xl
-        border border-white/10
-        bg-white/5
-        p-8
-        backdrop-blur-xl
-        transition-all duration-300
-        hover:-translate-y-1
-        hover:border-blue-400/40
-        hover:shadow-2xl
-      "
+    <div
+      style={{ animationDelay: `${index * 40}ms` }}
+      className="animate-fade-in-up group relative"
     >
-      <div className="text-5xl transition-transform duration-300 group-hover:scale-110">
-        {icon}
-      </div>
+      {onRemove && (
+        <button
+          onClick={(e) => {
+            e.preventDefault();
+            onRemove();
+          }}
+          aria-label={`Remove ${name}`}
+          className="absolute -right-2 -top-2 z-10 hidden h-5 w-5 items-center justify-center rounded-full bg-red-500 text-[10px] text-white shadow-md transition-transform duration-[var(--duration-fast)] hover:scale-110 group-hover:flex"
+        >
+          ✕
+        </button>
+      )}
 
-      <span className="text-sm font-medium text-white">
-        {name}
-      </span>
-    </button>
+      <a
+        href={url}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="flex flex-col items-center gap-2 rounded-[var(--radius-md)] border border-[var(--color-border)] bg-[var(--color-glass)] p-4 backdrop-blur-xl transition-all duration-[var(--duration-normal)] ease-out hover:-translate-y-1 hover:border-[var(--color-accent)]/40 hover:shadow-[0_8px_24px_rgba(59,130,246,0.15)] active:translate-y-0 active:scale-[0.98]"
+      >
+        <span className="text-3xl transition-transform duration-[var(--duration-normal)] ease-out group-hover:scale-110">
+          {icon}
+        </span>
+        <span className="text-xs font-medium text-[var(--color-text-muted)] transition-colors duration-[var(--duration-fast)] group-hover:text-[var(--color-text)]">
+          {name}
+        </span>
+      </a>
+    </div>
   );
 }
 

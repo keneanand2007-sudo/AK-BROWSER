@@ -1,19 +1,18 @@
-// Displays the workspace heading.
+// src/modules/workspace/components/WorkspaceHeader.jsx
+import MoreAppsButton from "./MoreAppsButton";
 
-function WorkspaceHeader() {
+function WorkspaceHeader({ onOpenMoreApps }) {
   return (
-    <div className="mb-10 text-center">
-      <p className="text-sm uppercase tracking-[0.3em] text-gray-400">
-        Workspace
-      </p>
-
-      <h2 className="mt-3 text-4xl font-bold">
-        Everything You Need.
-      </h2>
-
-      <p className="mt-4 text-gray-400">
-        Your favorite apps, organized beautifully.
-      </p>
+    <div className="mb-6 flex items-center justify-between">
+      <div>
+        <h2 className="text-2xl font-semibold text-[var(--color-text)]">
+          Your Shortcuts
+        </h2>
+        <p className="mt-1 text-sm text-[var(--color-text-muted)]">
+          Quick access to the tools you use every day.
+        </p>
+      </div>
+      <MoreAppsButton onClick={onOpenMoreApps} />
     </div>
   );
 }

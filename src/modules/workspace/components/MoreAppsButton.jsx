@@ -1,26 +1,22 @@
-// Displays the "More Apps" button.
-
+// src/modules/workspace/components/MoreAppsButton.jsx
 function MoreAppsButton({ onClick }) {
   return (
-    <div className="mt-10 flex justify-center">
-      <button
-        onClick={onClick}
-        className="
-          rounded-full
-          border border-white/10
-          bg-white/5
-          px-6 py-3
-          text-sm font-medium
-          backdrop-blur-xl
-          transition-all duration-300
-          hover:-translate-y-1
-          hover:border-blue-400/40
-          hover:bg-white/10
-        "
+    <button
+      onClick={onClick}
+      className="flex items-center gap-2 rounded-full border border-[var(--color-border)] bg-[var(--color-glass)] px-4 py-2 text-sm font-medium text-[var(--color-text)] backdrop-blur-xl transition-all duration-[var(--duration-normal)] ease-out hover:-translate-y-0.5 hover:border-[var(--color-accent)]/50 hover:shadow-[0_6px_18px_rgba(59,130,246,0.2)] active:translate-y-0 active:scale-95"
+    >
+      <svg
+        className="h-4 w-4"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="2"
       >
-        ✦ More Apps
-      </button>
-    </div>
+        <line x1="12" y1="5" x2="12" y2="19" />
+        <line x1="5" y1="12" x2="19" y2="12" />
+      </svg>
+      More Apps
+    </button>
   );
 }
 
