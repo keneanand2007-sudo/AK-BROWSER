@@ -1,16 +1,29 @@
-# React + Vite
+# AK-BROWSER
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Custom browser startpage and workspace with clock, weather, and calendar widgets, shortcut CRUD, and a Vite-powered UI.
 
-Currently, two official plugins are available:
+## Live Demo
+- **App:** [ak-browser-anandkene.vercel.app](https://ak-browser-anandkene.vercel.app/)
+- **Repository:** [github.com/keneanand2007-sudo/AK-BROWSER](https://github.com/keneanand2007-sudo/AK-BROWSER)
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Features
+- **Live Widgets:** Built-in clock, weather, and calendar workspace widgets.
+- **Shortcut CRUD:** Add, edit, and manage quick-access browser shortcuts.
+- **Modular Workspace UI:** Reusable components built for a clean startpage experience.
 
-## React Compiler
+## Tech Stack
+- **Languages:** JavaScript (91.5%), CSS (7.6%), HTML (0.9%)
+- **Framework & Build:** React, Vite
+- **Styling:** Tailwind CSS
+- **Tooling:** ESLint, npm
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## Project Structure
+```text
+AK-BROWSER/
+├── docs/
+├── public/
+├── src/
+├── index.html
+├── package.json
+├── vite.config.js
+└── eslint.config.js
